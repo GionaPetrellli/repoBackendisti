@@ -1,5 +1,6 @@
-from pkg.dto.reservation_dto import InsertReservation, ReservationDto
 from pkg.model.reservation import Reservation
+from pkg.dto.reservation_dto import InsertReservation, ReservationDto
+
 
 
 def model_to_dto(reservation: Reservation) -> ReservationDto:

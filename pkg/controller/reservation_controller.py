@@ -10,31 +10,25 @@ router = APIRouter(prefix='/api/internal/reservations',tags=['Reservations'])
 
 
 mongo_db = get_mongoDb()
-repo = ReservationRepository(mongo_db)
-book_repo = BookRepository(mongo_db)
 def get_reservation_service() -> ReservationService:
-    return ReservationService(repository = repo, book_repo = book_repo)
+    return ReservationService(ReservationRepository(mongo_db), BookRepository(mongo_db))
 
 
 @router.post('/v1', response_model=ReservationDto, status_code=status.HTTP_201_CREATED)
 def create_reservation(reservation: InsertReservation, service: ReservationService = Depends(get_reservation_service)):
-    result = service.create_reservation(reservation)
-    return result
+    return service.create_reservation(reservation)
 
 
 @router.get('/{id}/v1', response_model=ReservationDto)
 def get_reservation_by_id(id: str, service: ReservationService = Depends(get_reservation_service)):
-    result = service.get_reservation_by_Id(id)
-    return result
+    return service.get_reservation_by_Id(id)
 
 
 @router.patch('/{reservation_id}/v1')
 def update_reservation(reservation_id: str, service: ReservationService = Depends(get_reservation_service)):
-    result = service.update_reservation(reservation_id)
-    return result
+    return service.update_reservation(reservation_id)
 
 
 @router.delete('/{id}/v1')
 def delete_reservation(id: str, service: ReservationService = Depends(get_reservation_service)):
-    result = service.delete_reservation_by_id(id)
-    return result
+    return service.delete_reservation_by_id(id)

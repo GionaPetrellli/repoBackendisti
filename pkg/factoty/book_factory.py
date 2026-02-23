@@ -1,6 +1,6 @@
 from bson import ObjectId
-from pkg.dto.book_dto import BookDto, InsertBook, UpdateBook
 from pkg.model.book import Book
+from pkg.dto.book_dto import BookDto, InsertBook, UpdateBook
 
 
 def model_to_dto(book: Book) -> BookDto:

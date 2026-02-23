@@ -1,6 +1,6 @@
-from dataclasses import dataclass
 import os
 from pymongo import MongoClient
+from dataclasses import dataclass
 from pymongo.database import Database
 
 @dataclass

@@ -1,14 +1,12 @@
 import logging
 from bson import ObjectId
 from fastapi import HTTPException, Response
-from pkg.dto.book_dto import BookDto, InsertBook, UpdateBook
-from pkg.factoty.book_factory import insert_to_model, model_to_dto, update_to_model
 from pkg.repository.book_repo import BookRepository
+from pkg.dto.book_dto import BookDto, InsertBook, UpdateBook
 from pkg.utils.validators import validate_and_format_isbn, validate_object_id
-
+from pkg.factoty.book_factory import insert_to_model, model_to_dto, update_to_model
 
 class BookService:
-
     def __init__(self, repository: BookRepository):
         self.repository = repository
 

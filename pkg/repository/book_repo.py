@@ -1,14 +1,12 @@
-from dataclasses import asdict
 import logging
 from bson import ObjectId
 from pymongo import ASCENDING
-from pkg.config.mogodb import MongoConnection
+from dataclasses import asdict
 from pkg.model.book import Book
-
+from pkg.config.mogodb import MongoConnection
 
 
 class BookRepository:
-
     def __init__(self, mongo_connection: MongoConnection):
         self.collection = mongo_connection.database.books
         self.collection.create_index([('isbn', ASCENDING)], unique = True, name= "isbn_unique")

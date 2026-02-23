@@ -1,22 +1,29 @@
-from fastapi import APIRouter, Depends, HTTPException, status
 import logging
 from pkg.config.mogodb import get_mongoDb
-from pkg.dto.book_dto import BookDto, InsertBook, UpdateBook
-from pkg.repository.book_repo import BookRepository
 from pkg.service.book_service import BookService
+from pkg.repository.book_repo import BookRepository
+from pkg.dto.book_dto import BookDto, InsertBook, UpdateBook
+from fastapi import APIRouter, Depends, HTTPException, status
 
 
 router = APIRouter(prefix= '/api/internal/books', tags=['Books'])
 
-mongo_db = get_mongoDb()
-repo = BookRepository(mongo_db)
+
+@router.get("/books") 
+async def get_all_books():
+   
+    pass
+
+@router.post("/books")
+async def create_book(book_data: InsertBook):
+    pass
+
 def get_book_service() -> BookService:
-    return BookService(repo)
+    return BookService(BookRepository(get_mongoDb()))
 
 @router.post('/v1', response_model=BookDto, status_code=status.HTTP_201_CREATED)
 def create_book(book: InsertBook, service: BookService = Depends(get_book_service)):   
-    result = service.create_book(book)
-    return result
+    return service.create_book(book)
 
 
 @router.get('/author/v1', tags=["TO-DO"], summary="Find books by author")
@@ -39,23 +46,20 @@ def get_quotes(text_serch: str, service: BookService = Depends(get_book_service)
 
 @router.get('/isbn/v1', response_model=BookDto)
 def get_by_isbn(isbn: str, service: BookService = Depends(get_book_service)):
-    result = service.get_book_by_isbn(isbn)
-    return result
+    return service.get_book_by_isbn(isbn)
 
 
 @router.get('/{book_id}/v1', response_model=BookDto)
 def get_by_Id(book_id: str, service: BookService = Depends(get_book_service)):
-    result = service.get_book_by_Id(book_id)
-    return result
+    return service.get_book_by_Id(book_id)
 
 
 @router.patch('/{update_id}/v1', response_model=BookDto)
 def update_book(update_id: str, book: UpdateBook, service: BookService = Depends(get_book_service)):
-    result = service.update_book_by_Id(update_id, book)
-    return result
+    return service.update_book_by_Id(update_id, book)
 
 
 @router.delete('/{id}/v1')
 def delete_book(id: str, service: BookService = Depends(get_book_service)):
-    result = service.delete_book_by_Id(id)
-    return result
+    return service.delete_book_by_Id(id)
+

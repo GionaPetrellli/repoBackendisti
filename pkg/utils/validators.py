@@ -1,9 +1,7 @@
+import logging
 from bson import ObjectId
 from fastapi import HTTPException
-import logging
 from isbnlib import is_isbn13, mask, clean
-
-
 
 def validate_object_id(id: str, field_name: str = "ID") -> ObjectId:
         try:
